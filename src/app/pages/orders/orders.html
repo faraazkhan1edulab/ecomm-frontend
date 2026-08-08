@@ -1,0 +1,79 @@
+<app-header></app-header>
+
+<div class="orders-page">
+
+    <div class="orders-container">
+
+
+        <div class="page-header">
+            <h1>My Orders</h1>
+            <p>Track your purchases and view order details.</p>
+        </div>
+
+        <mat-card class="order-card" *ngFor="let order of orders">
+
+            <div class="order-summary">
+
+                <div>
+                    <div class="order-id">Order #{{ order.id }}</div>
+                    <div class="order-date">
+                        {{ order.created_at | date:'medium' }}
+                    </div>
+                </div>
+
+                <div class="summary-middle">
+                    <div>Items: {{ order.total_items }}</div>
+                    <div>Payment: {{ order.payment_method }}</div>
+                </div>
+
+                <div class="summary-right">
+                    <div class="amount">₹ {{ order.total_amount }}</div>
+                    <span class="status" [ngClass]="order.order_status.toLowerCase()">
+                        {{ order.order_status }}
+                    </span>
+                </div>
+
+            </div>
+
+            <button mat-button color="primary" (click)="toggleOrder(order)">
+                {{ expandedOrderId === order.id ? 'Hide Details' : 'View Details' }}
+            </button>
+
+            <div class="order-details" *ngIf="expandedOrderId === order.id">
+
+                <h3>Products</h3>
+
+                <div class="order-item" *ngFor="let item of order.items">
+
+                    <img [src]="environment.baseUrl + '/uploads/products/' + item.image" [alt]="item.product_name">
+
+                    <div class="item-info">
+                        <h4>{{ item.product_name }}</h4>
+                        <p>Quantity: {{ item.quantity }}</p>
+                        <p>Price: ₹ {{ item.price }}</p>
+                    </div>
+
+                </div>
+
+                <div class="shipping-box">
+                    <h3>Shipping Address</h3>
+                    <p>{{ order.shipping_address }}</p>
+                </div>
+
+            </div>
+
+        </mat-card>
+
+        <div class="empty-orders" *ngIf="orders.length === 0">
+            <mat-icon>shopping_bag</mat-icon>
+            <h2>No orders yet</h2>
+            <p>Start shopping to see your orders here.</p>
+            <button mat-raised-button color="primary" routerLink="/home">
+                Continue Shopping
+            </button>
+        </div>
+
+
+    </div>
+
+</div>

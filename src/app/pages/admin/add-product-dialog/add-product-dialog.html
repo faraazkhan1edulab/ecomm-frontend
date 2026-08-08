@@ -1,0 +1,103 @@
+<h2 mat-dialog-title class="dialog-title">Add Product</h2>
+
+<mat-dialog-content class="dialog-content">
+
+    <form [formGroup]="productForm" class="product-form">
+
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Product Name</mat-label>
+            <input matInput formControlName="product_name" placeholder="Enter product name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput rows="3" formControlName="description"
+                placeholder="Enter product description"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Price</mat-label>
+            <input matInput type="number" formControlName="price">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Stock</mat-label>
+            <input matInput type="number" formControlName="stock">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category_id">
+                <mat-option *ngFor="let category of categories" [value]="category.id">
+                    {{ category.category_name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Brand</mat-label>
+            <input matInput formControlName="brand">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>SKU</mat-label>
+            <input matInput formControlName="sku">
+        </mat-form-field>
+
+        <div class="image-upload-card">
+            <div class="upload-header">
+                <mat-icon>image</mat-icon>
+                <span>Product Image</span>
+            </div>
+            <div class="upload-area">
+                <img *ngIf="uploadedFilename" [src]="environment.baseUrl + '/uploads/products/' + uploadedFilename" class="image-preview" alt="Preview">
+                <div *ngIf="!uploadedFilename" class="upload-placeholder">
+                    <mat-icon>cloud_upload</mat-icon>
+                    <p>Click below to choose an image</p>
+                    <span>PNG, JPG, JPEG or WEBP</span>
+                </div>
+            </div>
+            <input type="file" accept="image/*" #fileInput (change)="onFileSelected($event)" hidden>
+            <div class="upload-actions">
+                <button mat-stroked-button color="primary" type="button" (click)="fileInput.click()">
+                    <mat-icon>folder_open</mat-icon>Choose Image</button>
+                <button mat-raised-button color="primary" type="button" (click)="uploadImage()"  [disabled]="!selectedFile || isUploading">
+                    <mat-icon>cloud_upload</mat-icon>{{ isUploading ? 'Uploading...' : 'Upload' }}</button>
+            </div>
+            <p *ngIf="selectedFile" class="file-name">
+                {{ selectedFile.name }}
+            </p>
+
+            <p *ngIf="uploadedFilename" class="success-text">
+                <mat-icon>check_circle</mat-icon>
+                Image uploaded successfully
+            </p>
+        </div>
+
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+                <mat-option value="active">Active</mat-option>
+                <mat-option value="inactive">Inactive</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+
+    </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+
+    <button mat-button (click)="close()">
+        Cancel </button>
+
+    <button mat-raised-button color="primary" (click)="addProduct()" [disabled]="productForm.invalid || isSaving">
+
+        {{ isSaving ? 'Saving...' : 'Add Product' }}
+
+    </button>
+
+</mat-dialog-actions>

@@ -1,0 +1,92 @@
+.page-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px;
+}
+
+.page-header h2 {
+margin: 0;
+font-size: 28px;
+font-weight: 600;
+}
+
+.categories-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 20px;
+padding: 0 20px 20px;
+}
+
+.category-card {
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.category-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.category-image {
+width: 100%;
+height: 355px;
+object-fit: cover;
+}
+
+.category-placeholder {
+width: 100%;
+height: 180px;
+background: #3f51b5;
+color: #fff;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 42px;
+font-weight: bold;
+}
+
+mat-card-title {
+padding: 16px 16px 0;
+font-size: 20px;
+font-weight: 600;
+}
+
+mat-card-content {
+padding: 16px;
+}
+
+.status-row {
+margin: 10px 0;
+}
+
+.status-badge {
+padding: 4px 12px;
+border-radius: 20px;
+font-size: 12px;
+text-transform: capitalize;
+font-weight: 600;
+}
+
+.status-badge.active {
+background: #e8f5e9;
+color: #2e7d32;
+}
+
+.status-badge.inactive {
+background: #ffebee;
+color: #c62828;
+}
+
+.date {
+color: #666;
+font-size: 12px;
+}
+
+mat-card-actions {
+display: flex;
+justify-content: space-between;
+padding: 16px;
+}

@@ -1,0 +1,97 @@
+ <div class="page-header">
+
+    <h2>Products</h2>
+
+    <button mat-raised-button color="primary" (click)="openAddProductDialog()">
+
+        + Add Product
+
+    </button>
+
+</div>
+
+
+ <div class="products-container">
+
+    <mat-card class="product-card" *ngFor="let product of products">
+
+        <!-- Product Image -->
+        <img *ngIf="product.image" [src]="environment.baseUrl + '/uploads/products/' + product.image" class="product-image"
+            [alt]="product.product_name">
+
+        <!-- Placeholder -->
+        <div *ngIf="!product.image" class="product-placeholder">
+
+            {{ product.product_name.charAt(0) }}
+
+        </div>
+
+        <mat-card-title>
+
+            {{ product.product_name }}
+
+        </mat-card-title>
+
+        <mat-card-content>
+
+            <p class="category">
+                Category:
+                <b>{{ product.category_name }}</b>
+            </p>
+
+            <p class="price">
+                ₹ {{ product.price }}
+            </p>
+
+            <p>
+                Stock:
+                <b>{{ product.stock }}</b>
+            </p>
+
+            <p>
+                Brand:
+                <b>{{ product.brand }}</b>
+            </p>
+
+            <p>
+                SKU:
+                <b>{{ product.sku }}</b>
+            </p>
+
+            <div class="status-row">
+
+                <span class="status-badge" [class.active]="product.status === 'active'"
+                    [class.inactive]="product.status === 'inactive'">
+
+                    {{ product.status }}
+
+                </span>
+
+            </div>
+
+            <p class="date">
+                Added:
+                {{ product.created_at | date:'mediumDate' }}
+            </p>
+
+        </mat-card-content>
+
+        <mat-card-actions>
+
+            <button mat-raised-button color="primary" (click)="editProduct(product)">
+
+                Edit
+
+            </button>
+
+            <button mat-raised-button color="warn" (click)="deleteProduct(product.id)">
+
+                Delete
+
+            </button>
+
+        </mat-card-actions>
+
+    </mat-card>
+
+</div>   

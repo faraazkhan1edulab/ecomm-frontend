@@ -1,0 +1,60 @@
+<app-header></app-header>
+<div class="product-page" *ngIf="product">
+    <div class="product-container">
+        <div class="product-image-section">
+            <img [src]="environment.baseUrl + '/uploads/products/' + product.image" class="main-image"
+                [alt]="product.product_name">
+        </div>
+        <div class="product-info">
+            <p class="category">
+                {{ product.category_name }}
+            </p>
+            <h1 class="title">
+                {{ product.product_name }}
+            </h1>
+            <p class="brand">
+                {{ product.brand }}
+            </p>
+            <div class="price">
+                ₹ {{ product.price }}
+            </div>
+            <div class="stock">
+                <span *ngIf="product.stock > 0" class="in-stock">
+                    In Stock ({{ product.stock }} available)
+                </span>
+                <span *ngIf="product.stock == 0" class="out-stock">
+                    Out of Stock
+                </span>
+            </div>
+            <div class="description">
+                <h3>Description</h3>
+                <p>{{ product.description }}</p>
+            </div>
+            <div class="quantity-row">
+                <button mat-icon-button (click)="decreaseQuantity()">
+                    <mat-icon>remove</mat-icon>
+                </button>
+                <span class="qty">
+                    {{ quantity }}
+                </span>
+                <button mat-icon-button (click)="increaseQuantity()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+            <div class="total-section">
+                <h3>Total Amount</h3>
+                <p class="total-price">
+                    ₹ {{ totalAmount | number:'1.2-2' }}
+                </p>
+            </div>
+            <div class="actions">
+                <button mat-raised-button color="primary" (click)="addToCart()">
+                    Add to Cart
+                </button>
+                <button mat-raised-button color="accent" (click)="buyNow()">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,122 @@
+<mat-toolbar color="primary" class="header-toolbar">
+
+    <!-- Logo -->
+
+    <span class="logo" (click)="goHome()">
+
+
+        E-Commerce
+
+
+    </span>
+
+     <!-- Welcome User -->
+
+    <div *ngIf="isLoggedIn()" class="welcome-box">
+
+
+        <span class="welcome-text">Welcome</span>
+
+        <span class="user-name">{{ userName }}</span>
+
+
+    </div>
+
+
+    <span class="spacer"></span>
+
+    <!-- Cart Icon (Only when logged in) -->
+
+    <button *ngIf="isLoggedIn()" mat-icon-button [matMenuTriggerFor]="cartMenu" class="cart-button" aria-label="Shopping Cart">
+        <mat-icon aria-hidden="false" [matBadge]="cartCount" matBadgeColor="warn" matBadgeSize="small">
+            shopping_cart
+        </mat-icon>
+    </button>
+
+    <!-- user history-->
+    <button mat-icon-button routerLink="/purchase-history" matTooltip="My Purchases" class="header-icon" *ngIf="isLoggedIn">
+        <mat-icon>receipt_long</mat-icon>
+    </button>
+
+    <!-- Logout -->
+
+    <button *ngIf="isLoggedIn()" mat-raised-button color="warn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+    </button>
+</mat-toolbar>
+
+<!-- Cart Dropdown -->
+
+<mat-menu #cartMenu="matMenu" class="cart-menu">
+
+    <div class="cart-dropdown" (click)="$event.stopPropagation()">
+
+
+        <h3>My Cart</h3>
+
+        <div *ngIf="cartItems.length === 0" class="empty-cart">
+
+            Your cart is empty
+
+        </div>
+
+        <div *ngFor="let item of cartItems" class="cart-item">
+
+            <img [src]="environment.baseUrl + '/uploads/products/' + item.image" class="cart-thumb"
+                alt="{{ item.product_name }}">
+
+            <div class="cart-info">
+
+                <div class="name">{{ item.product_name }}</div>
+
+                <div class="price">₹ {{ item.price }}</div>
+
+                <div class="qty-controls">
+
+                    <button mat-icon-button (click)="decrease(item)">
+
+                        <mat-icon>remove</mat-icon>
+
+                    </button>
+
+                    <span>{{ item.quantity }}</span>
+
+                    <button mat-icon-button (click)="increase(item)">
+
+                        <mat-icon>add</mat-icon>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button mat-icon-button color="warn" (click)="remove(item)">
+
+                <mat-icon>delete</mat-icon>
+
+            </button>
+
+        </div>
+
+        <div class="cart-footer" *ngIf="cartItems.length > 0">
+
+            <div class="total">
+
+                Total: ₹ {{ cartTotal }}
+
+            </div>
+
+            <button mat-raised-button color="primary" (click)="openCartPage()">
+
+                Go to Cart
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</mat-menu>

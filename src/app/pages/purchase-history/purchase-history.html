@@ -1,0 +1,76 @@
+<app-header></app-header>
+
+<div class="history-page">
+    <div class="history-container">
+
+
+        <div class="page-header">
+            <h1>Purchase History</h1>
+            <p>A compact record of your completed orders and payments.</p>
+        </div>
+
+        <mat-card class="purchase-card" *ngFor="let order of purchases">
+
+            <div class="purchase-header">
+                <div>
+                    <h2>Order #{{ order.id }}</h2>
+                    <p class="order-date">{{ order.created_at | date:'mediumDate' }}</p>
+                </div>
+
+                <div class="order-total">
+                    ₹ {{ order.total_amount }}
+                </div>
+            </div>
+
+            <div class="order-meta">
+                <div>
+                    <span class="label">Payment</span>
+                    <span class="value">{{ order.payment_method }}</span>
+                </div>
+
+                <div>
+                    <span class="label">Payment Status</span>
+                    <span class="value payment" [ngClass]="order.payment_status.toLowerCase()">
+                        {{ order.payment_status }}
+                    </span>
+                </div>
+
+                <div>
+                    <span class="label">Order Status</span>
+                    <span class="value status" [ngClass]="order.order_status.toLowerCase()">
+                        {{ order.order_status }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="address-section">
+                <span class="label">Shipping Address</span>
+                <p>{{ order.shipping_address }}</p>
+            </div>
+
+            <div class="actions">
+                <button mat-button color="primary" (click)="buyAgain(order)">
+                    Buy Again
+                </button>
+                <button mat-button (click)="downloadInvoice(order)">
+                    Invoice
+                </button>
+                <!-- <button mat-button (click)="trackOrder(order)">
+                    Track
+                </button> -->
+            </div>
+
+        </mat-card>
+
+        <div class="empty-history" *ngIf="purchases.length === 0">
+            <mat-icon>history</mat-icon>
+            <h2>No purchase history yet</h2>
+            <p>Your completed orders will appear here once you make a purchase.</p>
+            <button mat-raised-button color="primary" routerLink="/home">
+                Continue Shopping
+            </button>
+        </div>
+
+
+    </div>
+</div>

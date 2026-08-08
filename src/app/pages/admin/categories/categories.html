@@ -1,0 +1,55 @@
+<div class="page-header">
+    <h2>Categories</h2>
+    <button mat-raised-button color="primary" (click)="openAddCategoryDialog()">
+        * Add Category
+    </button>
+
+</div>
+
+<div class="categories-container">
+
+    <mat-card class="category-card" *ngFor="let category of categories">
+
+        <img *ngIf="category.image" [src]="'assets/categories/' + category.image" class="category-image"
+            alt="{{ category.category_name }}">
+
+        <div *ngIf="!category.image" class="category-placeholder">
+            {{ category.category_name.charAt(0) }}
+        </div>
+
+        <mat-card-title>
+            {{ category.category_name }}
+        </mat-card-title>
+
+        <mat-card-content>
+
+            <p>{{ category.description || 'No description available' }}</p>
+
+            <div class="status-row">
+                <span class="status-badge" [class.active]="category.status === 'active'"
+                    [class.inactive]="category.status === 'inactive'">
+                    {{ category.status }}
+                </span>
+            </div>
+
+            <p class="date">
+                Created: {{ category.created_at | date:'mediumDate' }}
+            </p>
+
+        </mat-card-content>
+
+        <mat-card-actions>
+
+            <button mat-raised-button color="primary" (click)="editCategory(category)">
+                Edit
+            </button>
+
+            <button mat-raised-button color="warn" (click)="deleteCategory(category.id)">
+                Delete
+            </button>
+
+        </mat-card-actions>
+
+    </mat-card>
+
+</div>

@@ -1,0 +1,150 @@
+<app-header></app-header>
+
+<div class="cart-page">
+
+    <div class="cart-container">
+
+
+        <div class="cart-left">
+
+            <div class="cart-header">
+
+                <h1>Shopping Cart</h1>
+
+                <p>Review your items before checkout</p>
+
+            </div>
+
+            <mat-card class="cart-item-card" *ngFor="let item of cartItems">
+
+                <div class="cart-item">
+
+                    <img [src]="environment.baseUrl + '/uploads/products/' + item.image" class="cart-image"
+                        [alt]="item.product_name">
+
+                    <div class="cart-info">
+
+                        <h3>{{ item.product_name }}</h3>
+
+                        <p class="brand">{{ item.brand }}</p>
+
+                        <p class="price">₹ {{ item.price }}</p>
+
+                        <div class="qty-controls">
+
+                            <button mat-icon-button (click)="decreaseQuantity(item)">
+
+                                <mat-icon>remove</mat-icon>
+
+                            </button>
+
+                            <span>{{ item.quantity }}</span>
+
+                            <button mat-icon-button (click)="increaseQuantity(item)">
+
+                                <mat-icon>add</mat-icon>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cart-actions">
+
+                        <div class="item-total">
+
+                            ₹ {{ item.price * item.quantity }}
+
+                        </div>
+
+                        <button mat-stroked-button color="warn" (click)="removeItem(item)">
+
+                            Remove
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </mat-card>
+
+            <div class="empty-cart" *ngIf="cartItems.length === 0">
+
+                <mat-icon>shopping_cart</mat-icon>
+
+                <h3>Your cart is empty</h3>
+
+                <p>Looks like you haven't added anything yet.</p>
+
+                <button mat-raised-button color="primary" routerLink="/home">
+
+                    Continue Shopping
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="cart-right">
+
+            <mat-card class="summary-card">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+
+                    <span>Items ({{ cartItems.length }})</span>
+
+                    <span>₹ {{ subtotal }}</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Shipping</span>
+
+                    <span>Free</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Discount</span>
+
+                    <span>- ₹ {{ discount }}</span>
+
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+
+                    <span>Total</span>
+
+                    <span>₹ {{ totalAmount }}</span>
+
+                </div>
+
+                <button mat-raised-button color="primary" class="checkout-btn" routerLink="/checkout">
+
+                    Proceed to Checkout
+
+                </button>
+
+                <button mat-stroked-button class="continue-btn" routerLink="/home">
+
+                    Continue Shopping
+
+                </button>
+
+            </mat-card>
+
+        </div>
+
+
+    </div>
+
+</div>

@@ -1,0 +1,49 @@
+<app-header></app-header>
+
+<div class="success-page">
+
+    <mat-card class="success-card">
+
+
+        <div class="success-icon">
+            <mat-icon>check_circle</mat-icon>
+        </div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p class="subtitle">
+            Thank you for shopping with <strong>StyleHub</strong>.
+            Your order has been confirmed and is being processed.
+        </p>
+
+        <div class="order-box">
+            <span>Order Number</span>
+            <strong>#{{ orderId }}</strong>
+        </div>
+
+        <div class="status-box">
+            <mat-icon>local_shipping</mat-icon>
+            <div>
+                <h3>Estimated Delivery</h3>
+                <p>3-5 business days</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button mat-raised-button color="primary" (click)="continueShopping()">
+                Continue Shopping
+            </button>
+
+            <button mat-stroked-button (click)="viewOrders()">
+                View My Orders
+            </button>
+        </div>
+
+        <p class="email-note">
+            A confirmation email with your order details has been sent to your registered email address.
+        </p>
+
+
+    </mat-card>
+
+</div>

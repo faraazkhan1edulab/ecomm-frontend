@@ -1,0 +1,21 @@
+mat-nav-list{
+
+    height:calc(100vh - 64px);
+
+    background-color: #FFF7F9;
+
+    color:white;
+
+}
+
+a{
+
+    color:white !important;
+
+}
+
+.active{
+
+    background: lightgray;
+
+}

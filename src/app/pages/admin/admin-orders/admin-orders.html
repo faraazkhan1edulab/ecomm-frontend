@@ -1,0 +1,122 @@
+<div class="admin-orders">
+
+    <div class="page-header">
+        <h1>Order Management</h1>
+        <p>Manage customer orders, payment status, and shipping progress.</p>
+    </div>
+
+    <mat-accordion class="orders-accordion">
+
+
+        <mat-expansion-panel *ngFor="let order of orders" (opened)="toggleOrder(order)">
+
+            <mat-expansion-panel-header>
+
+                <mat-panel-title>
+                    <strong>Order #{{ order.id }}</strong>
+                </mat-panel-title>
+
+                <mat-panel-description>
+                    {{ order.first_name }} {{ order.last_name }} • ₹ {{ order.total_amount }} • {{ order.order_status }}
+                </mat-panel-description>
+
+            </mat-expansion-panel-header>
+
+            <div class="detail-section">
+
+                <div class="detail-row">
+                    <span class="label">Customer</span>
+                    <span>{{ order.first_name }} {{ order.last_name }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="label">Email</span>
+                    <span>{{ order.email }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="label">Order Date</span>
+                    <span>{{ order.created_at | date:'medium' }}</span>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="detail-section">
+
+                <h3>Products</h3>
+
+                <div class="product-row" *ngFor="let item of order.items">
+
+                    <img [src]="environment.baseUrl + '/uploads/products/' + item.image" [alt]="item.product_name">
+
+                    <div class="product-info">
+                        <strong>{{ item.product_name }}</strong>
+                        <div>Quantity: {{ item.quantity }}</div>
+                        <div>Price: ₹ {{ item.price }}</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="detail-section">
+
+                <h3>Shipping Address</h3>
+                <p>{{ order.shipping_address }}</p>
+
+            </div>
+
+            <hr>
+
+            <div class="detail-section">
+
+                <h3>Order Status</h3>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Order Status</mat-label>
+                    <mat-select [(ngModel)]="order.order_status">
+                        <mat-option value="Pending">Pending</mat-option>
+                        <mat-option value="Confirmed">Confirmed</mat-option>
+                        <mat-option value="Shipped">Shipped</mat-option>
+                        <mat-option value="Delivered">Delivered</mat-option>
+                        <mat-option value="Cancelled">Cancelled</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+            </div>
+
+            <hr>
+
+            <div class="detail-section">
+
+                <h3>Payment Status</h3>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Payment Status</mat-label>
+                    <mat-select [(ngModel)]="order.payment_status">
+                        <mat-option value="Pending">Pending</mat-option>
+                        <mat-option value="Paid">Paid</mat-option>
+                        <mat-option value="Failed">Failed</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+            </div>
+
+            <hr>
+
+            <div class="actions">
+                <button mat-raised-button color="primary" (click)="saveStatus(order)">
+                    Save Changes
+                </button>
+            </div>
+
+        </mat-expansion-panel>
+
+
+    </mat-accordion>
+
+</div>

@@ -1,0 +1,122 @@
+<app-header></app-header>
+
+<div class="checkout-page">
+
+    <div class="checkout-container">
+
+
+        <!-- Left Side -->
+        <div class="checkout-left">
+
+            <div class="checkout-title">
+                <h1>Checkout</h1>
+                <p>Complete your order by providing your shipping details and payment method.</p>
+            </div>
+
+            <mat-card class="checkout-card">
+
+                <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+                    <h2>Shipping Address</h2>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Full Address</mat-label>
+                        <textarea matInput rows="5" formControlName="shipping_address"
+                            placeholder="House No, Street, Area, City, State, PIN Code"></textarea>
+                    </mat-form-field>
+
+                    <h2 class="payment-title">Payment Method</h2>
+
+                    <mat-radio-group formControlName="payment_method" class="payment-group">
+
+                        <label class="payment-option">
+                            <mat-radio-button value="COD"></mat-radio-button>
+                            <div class="payment-info">
+                                <h3>Cash on Delivery</h3>
+                                <p>Pay when your order is delivered to your doorstep.</p>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <mat-radio-button value="CARD"></mat-radio-button>
+                            <div class="payment-info">
+                                <h3>Credit / Debit Card</h3>
+                                <p>Secure payment using Visa, Mastercard, or RuPay.</p>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <mat-radio-button value="UPI"></mat-radio-button>
+                            <div class="payment-info">
+                                <h3>UPI</h3>
+                                <p>Pay instantly using Google Pay, PhonePe, Paytm, or any UPI app.</p>
+                            </div>
+                        </label>
+
+                        <label class="payment-option">
+                            <mat-radio-button value="NETBANKING"></mat-radio-button>
+                            <div class="payment-info">
+                                <h3>Net Banking</h3>
+                                <p>Use your bank account for a secure online payment.</p>
+                            </div>
+                        </label>
+
+                    </mat-radio-group>
+
+                    <button mat-raised-button color="primary" class="place-order-btn">
+                        {{ isPlacingOrder ? 'Placing Order...' : 'Place Order' }}
+                    </button>
+
+                </form>
+
+            </mat-card>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="checkout-right">
+
+            <mat-card class="summary-card">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Items</span>
+                    <span>{{ cartItems.length }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹ {{ subtotal }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span class="free">Free</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <span>- ₹ {{ discount }}</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>₹ {{ totalAmount }}</span>
+                </div>
+
+                <div class="secure-note">
+                    <mat-icon>verified_user</mat-icon>
+                    <span>100% Secure Checkout</span>
+                </div>
+
+            </mat-card>
+
+        </div>
+
+
+    </div>
+
+</div>

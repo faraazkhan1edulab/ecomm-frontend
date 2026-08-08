@@ -1,0 +1,217 @@
+
+<div class="register-page">
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero-section">
+        <div class="hero-left">
+            <div class="hero-overlay">
+                <h1>Join StyleHub</h1>
+                <p>
+                    Create your account and discover curated fashion collections,
+                    exclusive member offers, and seamless shopping experiences.
+                </p>
+
+                <div class="hero-features">
+
+                    <div class="feature">
+                        <mat-icon>verified</mat-icon>
+                        <span>Premium Brands</span>
+                    </div>
+
+                    <div class="feature">
+                        <mat-icon>local_shipping</mat-icon>
+                        <span>Fast Delivery</span>
+                    </div>
+
+                    <div class="feature">
+                        <mat-icon>workspace_premium</mat-icon>
+                        <span>Member Rewards</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <img src="assets/categories/women.png" alt="Fashion Collection">
+
+        </div>
+
+        <!-- ================= REGISTER FORM ================= -->
+        <div class="hero-right">
+
+            <mat-card class="register-card">
+
+                <div class="brand">STYLEHUB</div>
+
+                <h2>Create Account</h2>
+
+                <p class="subtitle">
+                    Join thousands of shoppers who trust StyleHub for premium fashion.
+                </p>
+
+                <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+                    <div class="name-row">
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>First Name</mat-label>
+                            <input matInput formControlName="first_name">
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Last Name</mat-label>
+                            <input matInput formControlName="last_name">
+                        </mat-form-field>
+
+                    </div>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Email Address</mat-label>
+                        <input matInput type="email" formControlName="email">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Phone Number</mat-label>
+                        <input matInput type="tel" formControlName="phone">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Password</mat-label>
+                        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+
+                        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+
+                            <mat-icon>
+                                {{ hidePassword ? 'visibility' : 'visibility_off' }}
+                            </mat-icon>
+
+                        </button>
+
+                    </mat-form-field>
+
+                    <button mat-raised-button color="primary" class="register-btn" type="submit">
+
+                        Create Account
+
+                    </button>
+
+                </form>
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a routerLink="/login">Sign In</a>
+
+                </div>
+
+            </mat-card>
+
+        </div>
+
+
+    </section>
+
+    <!-- ================= FEATURED PRODUCTS ================= -->
+
+    <section class="products-section">
+
+
+        <div class="section-header">
+
+            <h2>Featured Products</h2>
+
+            <p>Discover trending fashion curated for every occasion.</p>
+
+        </div>
+
+        <div class="products-carousel">
+
+            <mat-card class="product-card" *ngFor="let p of featuredProducts">
+
+                <img [src]="environment.baseUrl + '/uploads/products/' + p.image" [alt]="p.product_name">
+
+                <div class="product-info">
+
+                    <h3>{{ p.product_name }}</h3>
+
+                    <p class="brand-name">{{ p.brand }}</p>
+
+                    <p class="price">₹ {{ p.price }}</p>
+
+                </div>
+
+            </mat-card>
+
+        </div>
+
+
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="categories-section">
+
+
+        <div class="section-header">
+
+            <h2>Shop by Category</h2>
+
+            <p>Explore collections tailored to your style.</p>
+
+        </div>
+
+        <div class="categories-carousel">
+
+            <mat-card class="category-card" *ngFor="let c of categories">
+
+                <img [src]="'assets/categories/' + c.image" [alt]="c.category_name">
+
+                <div class="category-name">
+                    {{ c.category_name }}
+                </div>
+
+            </mat-card>
+
+        </div>
+
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+
+        <div class="footer-content">
+
+            <div>
+                <h3>STYLEHUB</h3>
+                <p>Premium fashion for the modern generation.</p>
+            </div>
+
+            <div>
+                <h4>Shop</h4>
+                <a routerLink="/home">New Arrivals</a>
+                <a routerLink="/home">Men</a>
+                <a routerLink="/home">Women</a>
+            </div>
+
+            <div>
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 StyleHub. All rights reserved.
+        </div>
+
+
+    </footer>
+
+</div>

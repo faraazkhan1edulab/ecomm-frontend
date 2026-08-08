@@ -1,0 +1,174 @@
+<app-header></app-header>
+
+<div class="catalog-page">
+
+    <div class="catalog-container">
+
+
+        <!-- ================= FILTER SIDEBAR ================= -->
+        <aside class="filter-panel">
+
+            <div class="filter-header">
+
+                <h3>Filters</h3>
+
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+
+                <mat-label>Search products</mat-label>
+
+                <input matInput [(ngModel)]="filters.search" (keyup)="onFilterChange()"
+                    placeholder="Shirts, shoes, bags...">
+
+                <mat-icon matSuffix>search</mat-icon>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+
+                <mat-label>Category</mat-label>
+
+                <mat-select [(ngModel)]="filters.category" (selectionChange)="onFilterChange()">
+
+                    <mat-option value="">All Categories</mat-option>
+
+                    <mat-option *ngFor="let c of categories" [value]="c.id">
+
+                        {{ c.category_name }}
+
+                    </mat-option>
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <div class="price-grid">
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Min Price</mat-label>
+
+                    <input matInput type="number" [(ngModel)]="filters.minPrice" (change)="onFilterChange()">
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Max Price</mat-label>
+
+                    <input matInput type="number" [(ngModel)]="filters.maxPrice" (change)="onFilterChange()">
+
+                </mat-form-field>
+
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width">
+
+                <mat-label>Sort By</mat-label>
+
+                <mat-select [(ngModel)]="filters.sort" (selectionChange)="onFilterChange()">
+
+                    <mat-option value="newest">Newest</mat-option>
+                    <mat-option value="price_asc">Price: Low to High</mat-option>
+                    <mat-option value="price_desc">Price: High to Low</mat-option>
+                    <mat-option value="name">Name (A-Z)</mat-option>
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <button mat-stroked-button color="primary" class="reset-btn"
+                (click)="filters = { search: '', category: '', minPrice: '', maxPrice: '', sort: 'newest' }; loadProducts()">
+
+                Reset Filters
+
+            </button>
+
+        </aside>
+
+        <!-- ================= PRODUCT AREA ================= -->
+        <section class="products-area">
+
+            <div class="products-toolbar">
+
+                <div>
+
+                    <h1>Explore Products</h1>
+
+                    <p>Curated premium fashion and lifestyle products</p>
+
+                </div>
+
+                <div class="results-chip">
+                    {{ filteredProducts.length }} Products
+                </div>
+
+            </div>
+
+            <div class="products-grid" *ngIf="filteredProducts.length > 0; else emptyState">
+
+                <mat-card class="product-card" *ngFor="let product of filteredProducts">
+
+                    <div class="image-wrapper">
+
+                        <img [src]="environment.baseUrl + '/uploads/products/' + product.image"
+                            [alt]="product.product_name" class="product-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <div class="product-meta">
+
+                            <span class="brand">{{ product.brand }}</span>
+                            <span class="category">{{ product.category_name }}</span>
+
+                        </div>
+
+                        <h3>{{ product.product_name }}</h3>
+
+                        <p class="price">₹ {{ product.price }}</p>
+
+                        <div class="actions">
+
+                            <button mat-stroked-button color="primary" (click)="viewProduct(product)">
+
+                                View Details
+
+                            </button>
+
+                            <button mat-raised-button color="primary" (click)="addToCart(product)">
+
+                                Add to Cart
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </mat-card>
+
+            </div>
+
+            <ng-template #emptyState>
+
+                <div class="empty-state">
+
+                    <mat-icon>search_off</mat-icon>
+
+                    <h3>No products found</h3>
+
+                    <p>Try changing your search or filter options.</p>
+
+                </div>
+
+            </ng-template>
+
+        </section>
+
+
+    </div>
+
+</div>

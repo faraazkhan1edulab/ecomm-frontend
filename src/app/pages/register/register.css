@@ -1,0 +1,348 @@
+/* ==========================================================
+REGISTER PAGE
+========================================================== */
+
+.register-page {
+    background: #0f172a;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 100vh;
+}
+
+.hero-left {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,
+            rgba(15, 23, 42, 0.78),
+            rgba(15, 23, 42, 0.42));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px;
+    z-index: 2;
+}
+
+.hero-overlay h1 {
+    font-size: 54px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.05;
+}
+
+.hero-overlay p {
+    max-width: 520px;
+    font-size: 17px;
+    color: #d1d5db;
+    line-height: 1.7;
+}
+
+.hero-features {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    padding: 12px 16px;
+    border-radius: 16px;
+}
+
+.feature mat-icon {
+    color: #f8fafc;
+}
+
+/* ================= RIGHT SIDE ================= */
+
+.hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px;
+    background: #0f172a;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    border-radius: 28px;
+    padding: 34px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+    background: #ffffff;
+    color: #111827;
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2563eb;
+    text-transform: uppercase;
+}
+
+.register-card h2 {
+    margin: 10px 0 8px;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 26px;
+    line-height: 1.6;
+}
+
+.name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.register-btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 14px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #6b7280;
+}
+
+.login-link a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ================= SECTIONS ================= */
+
+.products-section,
+.categories-section {
+    padding: 72px 32px;
+    background: #111827;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #f9fafb;
+}
+
+.section-header p {
+    color: #9ca3af;
+}
+
+/* ================= CAROUSELS ================= */
+
+.products-carousel,
+.categories-carousel {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 10px 4px;
+}
+
+.products-carousel::-webkit-scrollbar,
+.categories-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.product-card {
+    min-width: 240px;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18);
+}
+
+.product-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.brand-name {
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #111827;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.category-card {
+    min-width: 200px;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 22px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18);
+}
+
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.category-name {
+    padding: 16px;
+    font-weight: 600;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: #020617;
+    color: #e5e7eb;
+    padding: 48px 32px 18px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 28px;
+}
+
+.footer h3,
+.footer h4 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.footer a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1f2937;
+    margin-top: 28px;
+    padding-top: 16px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-left {
+        min-height: 360px;
+    }
+
+    .hero-overlay {
+        padding: 40px;
+    }
+
+    .hero-overlay h1 {
+        font-size: 40px;
+    }
+
+    .hero-right {
+        padding: 28px;
+    }
+
+    .name-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero-overlay h1 {
+        font-size: 34px;
+    }
+
+    .hero-overlay p {
+        font-size: 15px;
+    }
+
+    .products-section,
+    .categories-section {
+        padding: 56px 20px;
+    }
+
+    .section-header h2 {
+        font-size: 30px;
+    }
+
+    .product-card {
+        min-width: 210px;
+    }
+
+    .category-card {
+        min-width: 180px;
+    }
+
+}

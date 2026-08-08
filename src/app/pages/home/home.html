@@ -1,0 +1,159 @@
+<app-header></app-header>
+
+<div class="home-page">
+
+    <!-- Hero Carousel -->
+
+    <section class="hero-carousel">
+        <div class="hero-slide active">
+            <div class="hero-content">
+                <span class="hero-badge">New Collection</span>
+                <h1>Elevate Your<br><span>Everyday Style</span></h1>
+                <p>Discover premium fashion for men, women, and kids with exclusive seasonal offers.</p>
+                <div class="hero-actions">
+                    <button mat-raised-button color="primary" routerLink="/products-catalog"> Shop Now </button> 
+                    <button mat-stroked-button color="primary" routerLink="/products-catalog"> Explore Collection </button>
+                </div>
+            </div>
+
+
+            <div class="hero-image">
+                <img src="assets/categories/women.png" alt="Fashion Banner">
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- Featured Products -->
+
+    <section class="section-block">
+        <div class="section-header">
+            <h2>Featured Products</h2>
+            <a href="javascript:void(0)">View all</a>
+        </div>
+
+
+        <div class="horizontal-scroll products-scroll">
+            <mat-card class="product-card" *ngFor="let product of featuredProducts">
+                <div class="product-image-wrapper">
+                    <img [src]="environment.baseUrl + '/uploads/products/' + product.image"
+                        [alt]="product.product_name">
+                    <button class="wishlist-btn" mat-icon-button>
+                        <mat-icon>favorite_border</mat-icon>
+                    </button>
+                    <span class="product-tag">New</span>
+                </div>
+
+                <mat-card-content>
+                    <h3>{{ product.product_name }}</h3>
+                    <p class="brand">{{ product.brand }}</p>
+                    <div class="rating-row">
+                        <mat-icon>star</mat-icon>
+                        <span>4.6</span>
+                        <span class="reviews">(128)</span>
+                    </div>
+                    <p class="price">₹ {{ product.price }}</p>
+                </mat-card-content>
+
+                <mat-card-actions>
+                    <button mat-raised-button color="primary" (click)="addToCart(product)">
+                        Add to Cart
+                    </button>
+                    <button mat-button (click)="viewProduct(product)">
+                        View Details
+                    </button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+
+
+    </section>
+
+    <!-- Categories -->
+
+    <section class="section-block">
+        <div class="section-header">
+            <h2>Shop by Category</h2>
+            <a href="javascript:void(0)">Browse all</a>
+        </div>
+
+
+        <div class="horizontal-scroll categories-scroll">
+            <mat-card class="category-card" *ngFor="let category of categories" (click)="shopCategory(category)">
+
+                <img *ngIf="category.image" [src]="'assets/categories/' + category.image"
+                    [alt]="category.category_name">
+
+                <div *ngIf="!category.image" class="category-placeholder">
+                    {{ category.category_name.charAt(0) }}
+                </div>
+
+                <div class="category-overlay">
+                    <h3>{{ category.category_name }}</h3>
+                    <p>Explore collection</p>
+                </div>
+            </mat-card>
+        </div>
+
+
+    </section>
+
+    <!-- Promotional Banner -->
+
+    <section class="promo-banner">
+        <div class="promo-content">
+            <h2>Flat 40% Off on Selected Styles</h2>
+            <p>Limited time offer. Upgrade your wardrobe with our best-selling fashion picks.</p>
+            <button mat-raised-button color="primary">Shop Sale</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3>StyleHub</h3>
+                <p>Your one-stop destination for premium fashion and lifestyle products.</p>
+            </div>
+
+
+            <div>
+                <h4>Shop</h4>
+                <ul>
+                    <li>Men</li>
+                    <li>Women</li>
+                    <li>Kids</li>
+                    <li>Accessories</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Customer Service</h4>
+                <ul>
+                    <li>Contact Us</li>
+                    <li>Track Order</li>
+                    <li>Returns &amp; Refunds</li>
+                    <li>Shipping Policy</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Subscribe to our newsletter</h4>
+                <p>Get updates on new arrivals and exclusive offers.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button mat-raised-button color="primary">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 StyleHub. All rights reserved.
+        </div>
+
+
+    </footer>
+
+</div>

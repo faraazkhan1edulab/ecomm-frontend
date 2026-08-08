@@ -1,0 +1,100 @@
+ <div class="users-container">
+
+
+    <mat-card class="user-card" *ngFor="let user of users">
+
+
+        <div class="profile">
+
+
+            <img *ngIf="user.profile_image" [src]="user.profile_image" class="profile-img">
+
+
+            <div *ngIf="!user.profile_image" class="default-avatar">
+
+                {{user.first_name.charAt(0)}}
+
+            </div>
+
+
+        </div>
+
+
+
+        <mat-card-title>
+
+            {{user.first_name}} {{user.last_name}}
+
+        </mat-card-title>
+
+
+        <mat-card-content>
+
+
+            <p>
+                <b>Email:</b>
+                {{user.email}}
+            </p>
+
+
+            <p>
+                <b>Phone:</b>
+                {{user.phone}}
+            </p>
+
+
+            <p>
+                <b>Role:</b>
+                {{user.role}}
+            </p>
+
+
+            <p>
+                <b>Status:</b>
+
+                <span [class.active]="user.status==='active'" [class.inactive]="user.status==='inactive'">
+
+                    {{user.status}}
+
+                </span>
+
+            </p>
+
+
+            <p>
+                Joined:{{user.created_at | date}}
+            </p>
+
+
+        </mat-card-content>
+
+
+
+        <mat-card-actions>
+
+
+            <button mat-raised-button color="primary" (click)="changeStatus(user.id,'active')"
+                [disabled]="user.status==='active'">
+
+                Activate
+
+            </button>
+
+
+
+            <button mat-raised-button color="warn" (click)="changeStatus(user.id,'inactive')"
+                [disabled]="user.status==='inactive'">
+
+                Deactivate
+
+            </button>
+
+
+        </mat-card-actions>
+
+
+    </mat-card>
+
+
+</div> 
+

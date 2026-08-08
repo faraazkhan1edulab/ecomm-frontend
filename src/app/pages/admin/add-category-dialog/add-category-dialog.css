@@ -1,0 +1,33 @@
+.dialog-title {
+font-size: 28px;
+font-weight: 600;
+margin-bottom: 10px;
+}
+
+.dialog-content {
+width: 100%;
+max-width: 480px;
+padding-top: 15px;
+}
+
+.category-form {
+display: flex;
+flex-direction: column;
+}
+
+.full-width {
+width: 100%;
+margin-bottom: 18px;
+}
+
+textarea {
+resize: vertical;
+}
+
+.dialog-actions {
+padding: 16px 24px 20px;
+}
+
+button[mat-raised-button] {
+min-width: 140px;
+}

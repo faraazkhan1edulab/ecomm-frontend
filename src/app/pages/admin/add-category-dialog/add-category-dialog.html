@@ -1,0 +1,35 @@
+<h2 mat-dialog-title class="dialog-title">Add Category</h2>
+
+<mat-dialog-content class="dialog-content">
+
+    <form [formGroup]="categoryForm" class="category-form">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Category Name</mat-label>
+            <input matInput formControlName="category_name" placeholder="Enter category name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput rows="4" formControlName="description"
+                placeholder="Enter category description"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Image Filename with the image extention (only png)</mat-label>
+            <input matInput formControlName="image" placeholder="men.png">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+                <mat-option value="active">Active</mat-option>
+                <mat-option value="inactive">Inactive</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </form>
+
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="close()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="addCategory()" [disabled]="categoryForm.invalid">Add Category</button>
+</mat-dialog-actions>
