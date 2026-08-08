@@ -1,7 +1,5 @@
 export const environment = {
-
-  production:false,
-  apiUrl:'http://localhost:5000/api/auth',
-  baseUrl: 'http://localhost:5000'
-
+  production: true,
+  apiUrl: 'https://ecomm-backend-yki2.onrender.com/api/auth',
+  baseUrl: 'https://ecomm-backend-yki2.onrender.com'
 };
